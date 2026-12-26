@@ -11,7 +11,7 @@
 - **With no extra assumptions:** there is a completely regular Hausdorff space X with such an h. This gives a continuous surjection onto the space of functions with the compact-open topology. We do not show that the function space of this X is an exponential object.
 - **Not with such an h on a normal or Lindelöf space.** In particular, metrizable and σ-compact spaces have none. This does not by itself rule out a continuous surjection onto the space of functions with the compact-open topology.
 - **Under the continuum hypothesis:** there is also a locally compact example, not Hausdorff. Its function space is an exponential object in the category of all topological spaces, by a standard fact. Whether ZFC alone gives a locally compact example is open.
-- **Known before:** we found no earlier answer to either version. A 2020 preprint claims a negative answer for spaces with an exponential, and the paper explains why that argument fails.
+- **Known before:** we found no earlier answer to either version. A [2020 preprint](https://arxiv.org/abs/2005.01563) states (Theorem 3.1) that ZFC proves that no example has a function space that is an exponential object. In the category of all topological spaces this is false, unless ZFC is inconsistent, because our locally compact space is such an example under the continuum hypothesis.
 - **In Lean:** that no normal and no Lindelöf space has such an h, the completely regular Hausdorff example, and the locally compact non-Hausdorff example under the continuum hypothesis. The examples include the continuous surjections for the compact-open topology. The paper says what is outside the formalization.
 - **Proofs by:** Claude Opus 5.6 and GPT-6.3 Astra. The paper says what each contributed. Not peer reviewed.
 
