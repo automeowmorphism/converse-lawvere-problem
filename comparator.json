@@ -1,0 +1,8 @@
+{"challenge_module": "ConverseLawvereChallenge",
+ "solution_module": "ConverseLawvere",
+ "theorem_names": ["Lawvere.not_exists_universal_of_normal",
+  "Lawvere.not_exists_universal_of_lindelof",
+  "Lawvere.exists_universal",
+  "Lawvere.CH.exists_universal_of_continuum_eq_aleph_one"],
+ "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+ "definition_names": []}

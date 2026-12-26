@@ -1,0 +1,411 @@
+\input{preamble-article}
+\newcommand{\I}{\mathbb I}\newcommand{\cc}{\mathfrak c}\newcommand{\Lb}{\mathcal L}\newcommand{\Cinf}{\N_\infty}
+\DeclareMathOperator{\dist}{dist}
+\title{On the converse Lawvere problem}
+\subjclass[2020]{Primary 54C35; Secondary 54A35, 54D15, 91A26}
+\keywords{Lawvere's fixed point theorem, function space, compact-open topology, completely regular space, Brouwer's theorem, continuum hypothesis}
+\begin{document}
+\begin{abstract}
+Garrabrant asked in 2017 whether there is, in some convenient category of topological spaces, a space $X$ with a continuous surjection from $X$ onto the space of continuous functions $X\to[0,1]$. The question arose in the study of agents that reason about each other. Call a continuous map $h\colon X\times X\to[0,1]$ universal if every continuous function $X\to[0,1]$ is a section $h(x,\cdot)$. We prove in ZFC that there is a completely regular Hausdorff space $X$ that admits a universal map, and hence a continuous surjection from $X$ onto the space of continuous functions $X\to[0,1]$ with the compact-open topology. We do not show that this function space is an exponential object, so for a convenient category the question is not settled by this example. On the other hand, no normal space and no Lindel\"of space admits a universal map, which excludes metrizable and $\sigma$-compact spaces. Under the continuum hypothesis there is also a locally compact space, not Hausdorff, that admits a universal map. The three main theorems have been formalized in Lean~4, the third with the continuum hypothesis as an assumption.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Lawvere's fixed point theorem \cite{Law} says, for topological spaces, that if there is a continuous surjection $X\to Y^X$, where $Y^X$ is the set of all continuous functions $X\to Y$ with a topology for which evaluation is continuous, then every continuous map $Y\to Y$ has a fixed point. Let $h(x,y)$ be the value at $y$ of the function assigned to $x$. Given a continuous map $f\colon Y\to Y$, one looks at the continuous function $x\mapsto f(h(x,x))$. This function is a section $h(x_0,\cdot)$, and $h(x_0,x_0)$ is then a fixed point of $f$. For $Y=[0,1]$ the conclusion holds by the intermediate value theorem. It is natural to ask whether the hypothesis can hold as well. Garrabrant posed this question in 2017 \cite{Gar}, and called it the converse Lawvere problem in \cite{Gar2}:
+\begin{quote}
+Does there exist a topological space $X$ (in some convenient category of topological spaces) such that there exists a continuous surjection from $X$ to the space $[0,1]^X$ (of continuous functions from $X$ to $[0,1]$)?
+\end{quote}
+The motivation comes from decision theory. Think of $X$ as a space of agents, where agent $x$ responds to agent $y$ with a probability $h(x,y)$ that depends continuously on the pair $(x,y)$. The question is whether there is a space in which every continuous way of responding is realized by some agent. In \cite{Gar} the problem is also stated in terms of $h$ alone. The stronger question asked in \cite{Gar2} is not considered here.
+
+Write $\I=[0,1]$, and let $C(X,Y)$ denote the space of continuous maps $X\to Y$ with the compact-open topology. We call a continuous map $h\colon X\times X\to\I$ \emph{universal} if every $f\in C(X,\I)$ is a section $h(x,\cdot)$ for some $x\in X$. A universal $h$ always gives a continuous surjection $x\mapsto h(x,\cdot)$ from $X$ onto $C(X,\I)$. A space is \emph{locally compact} if every point has a neighbourhood base of compact sets. For such $X$ the evaluation $C(X,\I)\times X\to\I$ is continuous, so that $C(X,\I)$ is the exponential $\I^X$ in the category of topological spaces and the two formulations are equivalent.
+
+\begin{maintheorem}\label{no}
+No normal space and no Lindel\"of space admits a universal map.
+\end{maintheorem}
+
+\begin{maintheorem}\label{yes}
+There is a completely regular Hausdorff space $X$ that admits a universal map. In particular, there is a continuous surjection from $X$ onto $C(X,\I)$.
+\end{maintheorem}
+
+\begin{maintheorem}\label{ch}
+Assume the continuum hypothesis. There is a locally compact space $X$, not Hausdorff, that admits a universal map.
+\end{maintheorem}
+
+No separation axiom beyond normality is assumed in Theorem~\ref{no}: \emph{normal} means only that disjoint closed sets have disjoint neighbourhoods. A space is \emph{Lindel\"of} if every open cover has a countable subcover. The theorem covers all metrizable spaces, and all $\sigma$-compact spaces without any separation assumption. The space in Theorem~\ref{yes} is therefore neither normal nor Lindel\"of.
+
+Theorem~\ref{yes} answers Garrabrant's question in the form that uses a universal map, and hence in the form that uses the compact-open topology on the space of functions. If $\I^X$ has to be an exponential object in the category of all topological spaces, Theorem~\ref{yes} does not settle the question, because such an exponential need not exist, and we do not show that it exists for the space in Theorem~\ref{yes}. Theorem~\ref{ch} gives a space for which it exists. Since its proof can be carried out in ZFC with the continuum hypothesis, ZFC, if consistent, does not refute the existence of a locally compact space with a universal map. We do not know whether ZFC proves it, or whether a locally compact example can be Hausdorff.
+
+\subsection*{Outline of the proofs}
+Theorem~\ref{no} is proved by a diagonal argument. Given $h$, let $A$ be the closed set of points with $h(x,x)=0$, and let $B$ be the closed set of points whose section is $1$ on all of $A$. These sets are disjoint, and a continuous function that is $1$ on $A$ and $0$ on $B$ cannot be a section of $h$. In a normal space such a function exists by Urysohn's lemma. In a Lindel\"of space, if $A$ is not empty, a series of functions $1-h(\cdot,a)$ with $a\in A$ gives a continuous $u$ that is positive on $A$ and $0$ on $B$, and $f(x)=u(x)/(u(x)+h(x,x))$ is as required. So in a space with a universal map there are disjoint closed sets $A$ and $B$ such that no continuous function to $\I$ is $1$ on $A$ and $0$ on $B$.
+
+For Theorem~\ref{yes} we begin with a disjoint union $D$ of compact cubes, arranged in levels $0,1,2,\dots$, and a continuous map $M\colon D\times D\to\I$. The cubes and their number grow so quickly with the level that every continuous function on the lower levels is a section of $M$, restricted to these levels, for all the points of some cube at the next level. To realize a function $p\in C(D,\I)$ as a section, we choose one such cube at every level and add a limit point $z$ of these cubes. This will be done for some $p$ only. The value at the pair $(z,z)$ causes the main difficulty: for points $d$ and $e$ near $z$, the values $M(d,e)$ for $d$ above, below and on the level of $e$ must have the same limit, and one of them is the limit of $p$ itself. We need points whose coordinates agree with the value of $p$ at the same point, and similar equations link $z$ to finitely many other new points. Brouwer's theorem solves these equations.
+
+The new points also restrict the continuous functions on the space. We go through all $p\in C(D,\I)$ in a transfinite recursion and add a point for $p$ only if $p$ extends continuously to the points added before. New points impose new conditions on the neighbourhoods of old ones, and a function that did not extend at its own stage might extend in the end. This would destroy universality. It is prevented by the choice of the coordinates: a continuous function on a cube depends on only countably many of them, and the sizes of the cubes allow us to give every new point its own coordinates in such a way that, for each earlier point and each earlier function, the new coordinates do not affect that function on the cubes chosen for that earlier point at all sufficiently high levels.
+
+For Theorem~\ref{ch} the same idea is carried out with countably many Hilbert cubes and convergent sequences in place of filters. The space $D$ is then separable, so there are at most continuum many functions $p$. Under the continuum hypothesis they can be listed so that each has only countably many predecessors, and each step is a construction of length $\omega$.
+
+\subsection*{Relation to earlier work}
+Eisenstat \cite{Eis} solved a version of the problem in which continuous functions are replaced by functions computable relative to a reflective oracle, and noted that the topological question remained open. A preprint of McCallum \cite{McC} states that there is no space $X$ for which the exponential $\I^X$ exists and is a continuous image of $X$. The space in Theorem~\ref{ch} has both properties, so this statement cannot be proved in ZFC, if ZFC is consistent. The argument given there uses an $\omega$-model of $\mathsf{RCA}_0$ that contains a code for a continuous map $\I\to\I$ without a fixed point in the model. No such code exists, because $\mathsf{RCA}_0$ proves the intermediate value theorem \cite[Theorem~II.6.6]{Sim}. We found no other published work on the question.
+
+The proofs of Theorems~\ref{no} and~\ref{yes} are due to GPT-6.3 Astra. It found the construction for Theorem~\ref{yes} when it was given the proof of Theorem~\ref{ch} and asked whether the continuum hypothesis can be avoided. The proof of Theorem~\ref{ch} is due to Claude Opus 5.6. It uses a suggestion of GPT-6.3 Astra, made when that model was asked to referee \cite{McC}, to take Hilbert cubes as blocks, so that Brouwer's theorem solves the equations exactly.
+
+\subsection*{Formalization}
+Theorems~\ref{no}, \ref{yes} and~\ref{ch} have been proved in Lean~4 using the libraries mathlib and TauCeti. The continuum hypothesis is a hypothesis of the formal version of Theorem~\ref{ch}, and nothing else is assumed beyond the standard axioms of Lean. This alone does not show that a theorem holds in ZFC, because the type theory of Lean is part of the foundation as well. The proofs in this paper can be carried out in ZFC, with the continuum hypothesis for Theorem~\ref{ch}. In place of Brouwer's theorem the formal proofs apply Schauder's fixed point theorem for compact convex sets, which is in TauCeti. The formal statements are about continuous maps $h$ and the compact-open topology, so they include the continuous surjections $X\to C(X,\I)$.
+
+The following is proved or cited here but is not part of the formal development: that $C(X,\I)$ is the exponential $\I^X$ for locally compact $X$, and the converse implication for such $X$, both of which are standard; the metrizable and $\sigma$-compact cases as separate statements, which follow at once from Theorem~\ref{no}; the remarks on Lawvere's theorem, on the circle and on $T_1$; what can be proved in ZFC, and the statement that ZFC does not refute the existence of a locally compact example, which also uses G\"odel's theorem on the relative consistency of the continuum hypothesis; and the discussion of earlier work.
+
+The certified statements are the four theorems in \texttt{ConverseLawvereChallenge.lean}. Not every intermediate assertion or corollary has its own Lean declaration. In particular, the failure of normality and of the Lindel\"of property for the space in Theorem~\ref{yes}, and the existence of disjoint closed sets that no continuous function to $\I$ separates in a space with a universal map, follow from the formalized arguments but are not stated separately. That $\I^X$ need not exist as an exponential in the category of topological spaces is also outside the formalization.
+
+The formal proof of Theorem~\ref{yes} follows Section~\ref{sec:zfc}. That of Theorem~\ref{ch} follows Sections~\ref{sec:labels}--\ref{sec:space}.
+
+\section{Normal and Lindel\"of spaces}
+
+\begin{lemma}\label{diag}
+Let $h\colon X\times X\to\I$ be continuous, and let
+\[
+A=\{x\in X:h(x,x)=0\},\qquad B=\{x\in X:h(x,a)=1\text{ for all }a\in A\}.
+\]
+These sets are closed and disjoint. If $f\colon X\to\I$ is a continuous function that equals $1$ on $A$ and $0$ on $B$, then $f$ is not a section of $h$.
+\end{lemma}
+\begin{proof}
+The sets are closed because $h$ is continuous, and a point $x$ in both would satisfy $h(x,x)=0$ and $h(x,x)=1$. Suppose that $f=h(z,\cdot)$. Then $h(z,a)=f(a)=1$ for all $a\in A$, so $z\in B$. Hence $h(z,z)=f(z)=0$, so $z\in A$ and $f(z)=1$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{no}]
+Let $h\colon X\times X\to\I$ be continuous, and let $A$ and $B$ be as in Lemma~\ref{diag}. To show that $h$ is not universal, it is enough to find a continuous $f\colon X\to\I$ that is $1$ on $A$ and $0$ on $B$. If $X$ is normal, Urysohn's lemma provides one.
+
+Now let $X$ be Lindel\"of. If $A$ is empty, then $h(x,\cdot)$ is never the constant function $0$, and $h$ is not universal. Let $A$ be nonempty. The closed set $A$ is Lindel\"of, and the open sets $\{x:h(x,a)<1\}$ with $a\in A$ cover it, because $h(a,a)=0$. So there are $a_0,a_1,\dots\in A$, possibly with repetitions, such that every $x\in A$ satisfies $h(x,a_n)<1$ for some $n$. Put
+\[
+u(x)=\sum_{n=0}^\infty 2^{-n}\bigl(1-h(x,a_n)\bigr).
+\]
+The series converges uniformly, so $u$ is continuous. It is nonnegative, positive on $A$, and $0$ on $B$. Since $h(x,x)>0$ for $x\notin A$, the function
+\[
+f(x)=\frac{u(x)}{u(x)+h(x,x)}
+\]
+is defined and continuous on $X$. It equals $1$ on $A$ and $0$ on $B$.
+\end{proof}
+
+\section{A completely regular space in ZFC}\label{sec:zfc}
+
+This section proves Theorem~\ref{yes}. We first define a space $D$ and a map $M\colon D\times D\to\I$. The space $X$ is obtained from $D$ by adding points.
+
+\subsection{Blocks}
+Let $Y_0=\N$ and let $Y_{n+1}$ be the power set of $Y_n$. Write $\beta_n=|Y_n|$, so that $\beta_{n+1}=2^{\beta_n}$, and let $Y$ be the disjoint union of the $Y_n$. For $s\subset Y$ let $s|n=s\cap(Y_0\sqcup\dots\sqcup Y_n)$, and let $J_n$ be the set of all subsets of $Y_0\sqcup\dots\sqcup Y_n$. Then $|J_n|=\beta_{n+1}$. If $s\ne t$, then $s|n\ne t|n$ for all large $n$.
+
+Let $K_n=(\I\times\I)^{J_n}$ with the product topology, let $N_n$ be a discrete space with $|N_n|=\beta_{n+2}$, and let
+\[
+D=\bigsqcup_{n\in\N}D_n,\qquad D_n=N_n\times K_n.
+\]
+The sets $\{\nu\}\times K_n$ with $\nu\in N_n$ are the \emph{blocks} of level $n$, and $\nu$ is the \emph{name} of the block. They are compact Hausdorff, and open and closed in $D$. A point $d=(\nu,x)\in D_n$ has two coordinates for every set $s\subset Y$, which we write as
+\[
+x(s|n)=\bigl(d[s]_1,d[s]_2\bigr)\in\I\times\I .
+\]
+For fixed $s$ they depend continuously on $d\in D$.
+
+We have $|K_n|=2^{\aleph_0\cdot\beta_{n+1}}=\beta_{n+2}$ and hence $|D_n|=\beta_{n+2}$. So the union $D_{<n}$ of the lower levels has at most $\beta_{n+1}$ points, and there are at most $\beta_{n+2}$ functions $D_{<n}\to\I$. Therefore we can attach to every $\nu\in N_n$ a function $g_\nu\in C(D,\I)$ and a set $t_\nu\subset Y$ in such a way that for all $p\in C(D,\I)$ and $s\subset Y$ there is a name $\nu=\nu_n(p,s)\in N_n$ with
+\[
+g_\nu=p\ \text{ on }D_{<n},\qquad t_\nu|n=s|n .
+\]
+Define $M\colon D\times D\to\I$ as follows. If $d\in D_n$ has the name $\nu$ and $e\in D_m$ has the name $\mu$, then
+\begin{equation}\label{M}
+M(d,e)=\begin{cases}g_\nu(e),&n>m,\\ e[t_\nu]_1,&n=m,\\ d[t_\mu]_2,&n<m.\end{cases}
+\end{equation}
+On a product of two blocks only one case occurs, so $M$ is continuous.
+
+Finally, $|D|\le|Y|$, and so $|C(D,\I)|\le2^{\aleph_0\cdot|Y|}=2^{|Y|}$. Put $\lambda=2^{|Y|}$, and note that $\lambda>|Y|\ge2^{\aleph_0}$.
+
+\subsection{Labels}
+We list $C(D,\I)=\{p_\alpha:\alpha<\kappa\}$ without repetitions, where $\kappa\le\lambda$ is a cardinal. We shall choose a set $s_\alpha\subset Y$, the \emph{label} of $p_\alpha$, for every $\alpha<\kappa$. Let $S_{\alpha,n}$ be the block with name $\nu_n(p_\alpha,s_\alpha)$ and let $S_\alpha=\bigcup_nS_{\alpha,n}$. The point $z_\alpha$ that we may add for $p_\alpha$ will be the limit of a net of points of $S_\alpha$ whose levels tend to infinity. For $d\in S_{\alpha,n}$ and $e\in S_{\beta,m}$, \eqref{M} becomes
+\begin{equation}\label{Mlab}
+M(d,e)=\begin{cases}p_\alpha(e),&n>m,\\ e[s_\alpha]_1,&n=m,\\ d[s_\beta]_2,&n<m.\end{cases}
+\end{equation}
+The first case holds for all $e\in D_m$, and the third for all $d\in D_n$, since $t_\mu|m=s_\beta|m$ implies $t_\mu|n=s_\beta|n$.
+
+\begin{lemma}\label{support}
+Let $J$ be a set and $u\colon(\I\times\I)^J\to\I$ continuous. There is a countable $P\subset J$ such that $u(x)=u(y)$ whenever $x$ and $y$ agree on $P$.
+\end{lemma}
+\begin{proof}
+By compactness $u$ is uniformly continuous for the product uniformity. So for every $k\in\N$ there is a finite $P_k\subset J$ such that $|u(x)-u(y)|<1/(k+1)$ whenever $x$ and $y$ agree on $P_k$. Let $P=\bigcup_kP_k$.
+\end{proof}
+
+\begin{lemma}\label{few}
+Let $P_n\subset J_n$ be countable for every $n$. There are at most $2^{\aleph_0}$ sets $s\subset Y$ such that $s|n\in P_n$ for infinitely many $n$.
+\end{lemma}
+\begin{proof}
+Such a set $s$ is the union of the sets $s|n$ that lie in $P_n$, so it is determined by a subset of the countable set $\bigsqcup_nP_n$.
+\end{proof}
+
+\begin{lemma}\label{labels}
+The labels $s_\alpha$ and countable sets $P_{\gamma,\alpha,n}\subset J_n$ can be chosen for $\alpha,\gamma<\kappa$ and $n\in\N$ such that
+\begin{enumerate}
+\item\label{l1} $p_\gamma(d)=p_\gamma(d')$ if $d,d'\in S_{\alpha,n}$ have the same coordinates in $P_{\gamma,\alpha,n}$;
+\item\label{l2} $s_\alpha|n\in P_{\gamma,\alpha,n}$;
+\item\label{l3} if $\alpha,\gamma<\beta$, then $s_\beta|n\notin P_{\gamma,\alpha,n}$ for all large $n$.
+\end{enumerate}
+In particular, if $\alpha\ne\beta$, then $s_\alpha|n\ne s_\beta|n$ for all large $n$.
+\end{lemma}
+\begin{proof}
+Choose $s_\beta$ by recursion on $\beta$. When $s_\alpha$ is known, the blocks $S_{\alpha,n}$ are known, and Lemma~\ref{support} gives sets $P_{\gamma,\alpha,n}$ with \ref{l1} for all $\gamma<\kappa$. We add $s_\alpha|n$ to them. At stage $\beta$ there are $|\beta|^2$ pairs $(\gamma,\alpha)$ to consider in \ref{l3}, and each of them excludes at most $2^{\aleph_0}$ choices of $s_\beta$ by Lemma~\ref{few}. Since $|\beta|<\lambda$ and $2^{\aleph_0}<\lambda$, a choice remains. The last claim follows from \ref{l2} and \ref{l3}.
+\end{proof}
+
+\subsection{Which points are added}
+We select some of the indices, in such a way that the functions $p_\beta$ with selected $\beta$ are exactly those that extend continuously to all the new points. Let $A\subset\kappa$ be the set of selected indices, and let $L\colon\kappa\times\kappa\to\I$ be a function, whose values $L(\alpha,\beta)$ will be the values of $h$ at pairs of new points. For $\alpha<\kappa$, $k\in\N$ and a finite $F\subset\kappa$ let $U_\alpha^A(k,F)$ be the set of all $d\in S_\alpha$ of level at least $k$ such that for all $\beta\in F\cap A$, with $\varepsilon=1/(k+1)$,
+\begin{gather}
+|d[s_\beta]_1-L(\beta,\alpha)|<\varepsilon,\qquad |d[s_\beta]_2-L(\alpha,\beta)|<\varepsilon,\label{nb1}\\
+|p_\beta(d)-L(\beta,\alpha)|<\varepsilon\quad\text{if }\beta\le\alpha.\label{nb2}
+\end{gather}
+These sets are open in $D$ and become smaller when $k$, $F$ or $A$ grows. Let $\Phi_\alpha^A$ be the filter of all sets $V\subset D$ that contain $U^A_\alpha(k,F)$ for some $k$ and some finite $F$. We allow filters to contain the empty set. This one does not contain it if all the sets $U^A_\alpha(k,F)$ are nonempty. The dependence on $L$ is not shown in the notation. Condition \eqref{nb2} is imposed only for $\beta\le\alpha$. For $\beta>\alpha$ with $\alpha$ already selected, the convergence of $p_\beta$ along $\Phi_\alpha^{A\cap\beta}$ is a requirement for selecting $\beta$.
+
+\begin{proposition}\label{select}
+There are $A$ and $L$ with the following properties.
+\begin{enumerate}
+\item\label{s1} The sets $U_\alpha^A(k,F)$ with $\alpha\in A$, $k\in\N$ and finite $F\subset\kappa$ are not empty.
+\item\label{s2} If $\alpha,\beta\in A$, then $p_\beta$ converges to $L(\beta,\alpha)$ along $\Phi_\alpha^A$.
+\item\label{s3} If $\beta<\kappa$ and $p_\beta$ converges along $\Phi_\alpha^A$ for every $\alpha\in A$, then $\beta\in A$.
+\end{enumerate}
+\end{proposition}
+
+In the rest of this section $k$ always denotes a natural number and $F$ a finite subset of $\kappa$. The proof of the proposition needs two lemmas. The first says that indices selected later do not disturb what has been arranged earlier.
+
+\begin{lemma}\label{modify}
+Let $A\subset\kappa$ and $L$ be arbitrary, let $T\subset\kappa$ be an initial segment, and let $\alpha,\gamma\in T$. For all $k$ and $F$ there is $k'$ such that for every $d\in U_\alpha^{A\cap T}(k',F)$ there is $d'\in U_\alpha^A(k,F)$ with $p_\gamma(d')=p_\gamma(d)$.
+\end{lemma}
+\begin{proof}
+Every $\beta\in F\setminus T$ is larger than all elements of $T$. By Lemma~\ref{labels} there is $k'\ge k$ such that for all $n\ge k'$ the sets $s_\beta|n$ with $\beta\in F$ are distinct, and $s_\beta|n\notin P_{\delta,\alpha,n}$ for all $\beta\in F\setminus T$ and $\delta\in(F\cap T)\cup\{\gamma\}$. Let $d\in U_\alpha^{A\cap T}(k',F)$ have level $n$. Change its coordinates at $s_\beta|n$ to $(L(\beta,\alpha),L(\alpha,\beta))$ for every $\beta\in (F\cap A)\setminus T$, and leave everything else as it is. The new point $d'$ satisfies \eqref{nb1} for these $\beta$, and \eqref{nb2} does not apply to them, because $\beta>\alpha$. For $\delta\in F\cap A\cap T$ the coordinates at $s_\delta|n$ have not changed, and $p_\delta(d')=p_\delta(d)$ by Lemma~\ref{labels}\ref{l1}. In the same way $p_\gamma(d')=p_\gamma(d)$.
+\end{proof}
+
+\begin{lemma}\label{brouwer}
+Let $\beta<\kappa$ and let $l\colon\kappa\to\I$ be a function. There is a function $u\colon\kappa\to\I$ such that for every $k\in\N$ and every finite $F\subset\kappa$ there is a point $d\in S_\beta$ of level at least $k$ with
+\[
+|p_\alpha(d)-u(\alpha)|<\tfrac1{k+1},\qquad |d[s_\alpha]_1-u(\alpha)|<\tfrac1{k+1},\qquad |d[s_\alpha]_2-l'(\alpha)|<\tfrac1{k+1}\qquad(\alpha\in F),
+\]
+where $l'(\alpha)=l(\alpha)$ for $\alpha\ne\beta$ and $l'(\beta)=u(\beta)$.
+\end{lemma}
+\begin{proof}
+For $k\in\N$ and a finite $F\subset\kappa$ that contains $\beta$, let $E(k,F)$ be the set of all $d\in S_\beta$ of level at least $k$ that satisfy
+\begin{equation}\label{exact}
+d[s_\alpha]_1=p_\alpha(d)\ \ (\alpha\in F),\qquad d[s_\alpha]_2=l(\alpha)\ \ (\alpha\in F\setminus\{\beta\}),\qquad d[s_\beta]_2=p_\beta(d).
+\end{equation}
+This set is not empty. To see this, choose $n\ge k$ such that the sets $s_\alpha|n$ with $\alpha\in F$ are distinct. For $v\in\I^F$ let $d(v)$ be the point of $S_{\beta,n}$ whose coordinates at $s_\alpha|n$ are $(v_\alpha,l(\alpha))$ for $\alpha\in F\setminus\{\beta\}$ and $(v_\beta,v_\beta)$ for $\alpha=\beta$, and whose other coordinates are $0$. The map $v\mapsto(p_\alpha(d(v)))_{\alpha\in F}$ from $\I^F$ to itself is continuous. By Brouwer's theorem it has a fixed point $v$, and $d(v)$ satisfies \eqref{exact}.
+
+The sets $E(k,F)$ become smaller when $k$ and $F$ grow. Since $\I^\kappa$ is compact, there is a point $u$ that lies in the closure of $\{(p_\alpha(d))_{\alpha<\kappa}:d\in E(k,F)\}$ for all $k$ and $F$. So for given $k$ and $F$ there is $d\in E(k,F\cup\{\beta\})$ with $|p_\alpha(d)-u(\alpha)|<1/(k+1)$ for $\alpha\in F\cup\{\beta\}$. By \eqref{exact} it has the required properties.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{select}]
+We decide by recursion on $\beta<\kappa$ whether $\beta\in A$, and define $L(\alpha,\beta)$ and $L(\beta,\alpha)$ for $\alpha\le\beta$. At stage $\beta$ the set $A\cap\beta$ and the values of $L$ on $\beta\times\beta$ are known, and they determine $\Phi_\alpha^{A\cap\beta}$ for $\alpha<\beta$.
+
+If $p_\beta$ fails to converge along $\Phi_\alpha^{A\cap\beta}$ for some $\alpha\in A\cap\beta$, then $\beta\notin A$, and the new values of $L$ are arbitrary. Otherwise let $\beta\in A$. Choose a function $l\colon\kappa\to\I$ such that $l(\alpha)$ is a limit of $p_\beta$ along $\Phi_\alpha^{A\cap\beta}$ for every $\alpha\in A\cap\beta$, with arbitrary values elsewhere. Apply Lemma~\ref{brouwer} to $l$ to obtain $u$, and let $L(\beta,\alpha)=l(\alpha)$ for $\alpha<\beta$ and $L(\alpha,\beta)=u(\alpha)$ for $\alpha\le\beta$. The lemma says that
+\begin{equation}\label{own}
+U_\beta^{A\cap(\beta+1)}(k,F)\ne\varnothing\quad\text{for all $k$ and $F$.}
+\end{equation}
+
+\ref{s1} This follows from \eqref{own} for $\beta=\alpha$ and Lemma~\ref{modify} with $T=\alpha+1$.
+
+\ref{s2} For $\beta\le\alpha$ this is contained in \eqref{nb2}. For $\beta>\alpha$, $p_\beta$ converges to $L(\beta,\alpha)$ along $\Phi_\alpha^{A\cap\beta}$ by construction, and hence along the finer filter $\Phi_\alpha^A$.
+
+\ref{s3} Suppose that $\beta\notin A$. Then there is $\alpha\in A\cap\beta$ such that $p_\beta$ does not converge along $\Phi_\alpha^{A\cap\beta}$. Suppose that $p_\beta$ converges to $c$ along $\Phi_\alpha^A$. Given $\varepsilon>0$, there are $k$ and $F$ with $|p_\beta-c|<\varepsilon$ on $U_\alpha^A(k,F)$. Apply Lemma~\ref{modify} with $\gamma=\beta$ and $T=\beta+1$. As $\beta\notin A$, we have $A\cap T=A\cap\beta$, and so there is $k'$ with $|p_\beta-c|<\varepsilon$ on $U_\alpha^{A\cap\beta}(k',F)$. Hence $p_\beta$ converges to $c$ along $\Phi_\alpha^{A\cap\beta}$, a contradiction.
+\end{proof}
+
+\subsection{The space}
+Let $A$ and $L$ be as in Proposition~\ref{select}, and write $U_\alpha(k,F)$ and $\Phi_\alpha$ for $U^A_\alpha(k,F)$ and the filter $\Phi^A_\alpha$. Let $X=D\sqcup\{z_\alpha:\alpha\in A\}$. A set $U\subset X$ is open if $U\cap D$ is open in $D$ and $U\cap D\in\Phi_\alpha$ whenever $z_\alpha\in U$. As the sets $U_\alpha(k,F)$ are open in $D$, the sets $\{z_\alpha\}\cup U_\alpha(k,F)$ form a neighbourhood base at $z_\alpha$, and $D$ is open in $X$. By Proposition~\ref{select}\ref{s1}, $D$ is dense in $X$. A function $f\colon X\to\I$ is continuous if and only if $f|_D$ is continuous and converges to $f(z_\alpha)$ along $\Phi_\alpha$ for every $\alpha\in A$.
+
+\begin{lemma}
+The space $X$ is completely regular and Hausdorff.
+\end{lemma}
+\begin{proof}
+Points are closed, because $D$ is Hausdorff and every point of $D$ lies outside the sets $U_\alpha(k,F)$ with large $k$. It remains to find, for a point $\xi$ and an open set $U$ that contains it, a continuous function $f\colon X\to\I$ with $f(\xi)=0$ and $f=1$ outside $U$. If $\xi\in D$, there is such a function on the block of $\xi$, which is compact Hausdorff, and we extend it by $1$. The extension is continuous at $z_\alpha$, because the levels of the points in $S_\alpha$ that are close to $z_\alpha$ are large.
+
+Let $\xi=z_\alpha$, and choose $k$ and $F$ with $U_\alpha(k,F)\subset U$. Let $w(d)$ be the sum of all the absolute values in \eqref{nb1} and \eqref{nb2}, for $\beta\in F\cap A$. Put $f(d)=\min(1,(k+1)w(d))$ if $d\in S_\alpha$ has level at least $k$, and $f(d)=1$ for all other $d\in D$. Then $f$ is continuous on $D$, and $f=1$ outside $U_\alpha(k,F)$. By \eqref{nb1} and Proposition~\ref{select}\ref{s2}, $w$ converges to $0$ along $\Phi_\alpha$. If $\beta\ne\alpha$, then $S_\alpha$ and $S_\beta$ have no common point of large level by Lemma~\ref{labels}, so $f$ converges to $1$ along $\Phi_\beta$. Thus $f$ extends continuously to $X$ with $f(z_\alpha)=0$ and $f(z_\beta)=1$ for $\beta\ne\alpha$.
+\end{proof}
+
+\begin{lemma}\label{extend0}
+The map $M$ extends to a continuous map $h\colon X\times X\to\I$ with $h(z_\alpha,e)=p_\alpha(e)$ for $\alpha\in A$ and $e\in D$.
+\end{lemma}
+\begin{proof}
+For $\xi\in D$ let $\Phi(\xi)$ be the filter of neighbourhoods of $\xi$ in $D$, and let $\Phi(z_\alpha)=\Phi_\alpha$. We claim that $M$ converges along $\Phi(\xi)\times\Phi(\eta)$ for all $\xi,\eta\in X$. For $\xi,\eta\in D$ this is the continuity of $M$. Let $e\in D_m$. If $d\in S_\alpha$ has level greater than $m$ and $e'\in D_m$, then $M(d,e')=p_\alpha(e')$ and $M(e',d)=e'[s_\alpha]_2$ by \eqref{Mlab}. So $M$ converges to $p_\alpha(e)$ along $\Phi_\alpha\times\Phi(e)$ and to $e[s_\alpha]_2$ along $\Phi(e)\times\Phi_\alpha$. Finally, let $\alpha,\beta\in A$, possibly equal. For $d\in S_\alpha$ and $e\in S_\beta$, $M(d,e)$ is one of the numbers $p_\alpha(e)$, $e[s_\alpha]_1$ and $d[s_\beta]_2$ by \eqref{Mlab}. All three converge to $L(\alpha,\beta)$ along $\Phi_\alpha\times\Phi_\beta$, the first by Proposition~\ref{select}\ref{s2} and the others by \eqref{nb1}.
+
+Let $h(\xi,\eta)$ be the limit. Then $h$ extends $M$ and has the stated values. To see that $h$ is continuous, let $Q$ be a closed neighbourhood of $h(\xi,\eta)$ in $\I$. There are sets $V\in\Phi(\xi)$ and $W\in\Phi(\eta)$, open in $D$, with $M(V\times W)\subset Q$. Then $V\cup\{\xi\}$ and $W\cup\{\eta\}$ are neighbourhoods of $\xi$ and $\eta$, and $V\in\Phi(\xi')$ and $W\in\Phi(\eta')$ for all $\xi'$ and $\eta'$ in them. So $h(\xi',\eta')$ is a limit of values of $M$ on $V\times W$ and lies in $Q$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{yes}]
+Let $f\in C(X,\I)$. Then $f|_D=p_\beta$ for some $\beta<\kappa$, and $p_\beta$ converges along $\Phi_\alpha$ for every $\alpha\in A$. By Proposition~\ref{select}\ref{s3}, $\beta\in A$. The continuous functions $h(z_\beta,\cdot)$ and $f$ agree on the dense set $D$, so they are equal. Hence $h$ is universal.
+\end{proof}
+
+\begin{remark}
+By Lawvere's theorem no space admits a universal map with values in the circle, because a nontrivial rotation of the circle has no fixed point. In the proof above, the property of the interval that the circle lacks enters through Brouwer's theorem in Lemma~\ref{brouwer}.
+\end{remark}
+
+\section{A locally compact space: labels}\label{sec:labels}
+
+The rest of the paper proves Theorem~\ref{ch}. It does not use Section~\ref{sec:zfc}, and the letters $D$, $M$ and $K$ and the words block and label get a new meaning. This section sets up the map $M$ and the conditions that are kept while limit points are added.
+
+Let $K=\I^{\N}$ be the Hilbert cube, with points $x=(x_0,x_1,\dots)$, and let $D=\N\times K$. We call $\{n\}\times K$ the \emph{block} $n$. Let $W=\I\times C(K,\I)$ with the maximum metric. Both $C(K,\I)$ and $C(K,W)$ carry the supremum metric. Since $K$ is compact and metrizable, $C(K,\I)$, $W$ and $C(K,W)$ are separable metric spaces. Write $\kappa_j\in C(K,\I)$ for the coordinate function $u\mapsto u_j$.
+
+A sequence $G=(G_n)_{n\in\N}$ with $G_n\in C(K,W)^{\N}$ is written as
+\[
+G_n(m)(y)=\bigl(H_n(m,y),\,C_n(m,y)\bigr),\qquad H_n(m,y)\in\I,\quad C_n(m,y)\in C(K,\I).
+\]
+It defines a map $M\colon D\times D\to\I$, in which the later of two blocks decides:
+\[
+M\bigl((n,x),(m,y)\bigr)=\begin{cases}x_0,&m=n,\\ H_n(m,y),&m<n,\\ C_m(n,x)(y),&m>n.\end{cases}
+\]
+Blocks are open in $D$, so $M$ is continuous. Thus $H_n$ describes the rows of the points of block $n$, and $C_n$ describes their columns, on the earlier blocks.
+
+\begin{definition}
+A \emph{label} $a$ consists of a sequence $s_a(i)=(n_i,x_i)$ in $D$ with $n_0<n_1<\cdots$ and a function $p_a\in C(D,\I)$. The points $s_a(i)$ are the \emph{terms} of $a$.
+\end{definition}
+
+A label $a$ stands for a point to be added to the space, which will be the limit of a sequence of copies of the terms $s_a(i)$. Its section, restricted to $D$, will be $p_a$.
+
+\begin{definition}\label{good}
+Let $F$ be a finite set of labels, $\gamma\colon F\to W$, $g\colon\N\to C(K,W)$, $N\in\N$ and $\varepsilon>0$. A block $n$ \emph{realizes} the request $(F,\gamma,g,N,\varepsilon)$ if
+\begin{enumerate}
+\item\label{r1} $\dist(G_n(m),g(m))<\varepsilon$ for all $m<N$;
+\item\label{r2} no $a\in F$ has a term in block $n$;
+\item\label{r3} $\dist(G_n(m)(x),\gamma_a)<\varepsilon$ for every term $(m,x)$ of $a\in F$ with $N\le m<n$;
+\item\label{r4} for every term $(m,x)$ of $a\in F$ with $m>n$ and all $y\in K$,
+\[|H_m(n,y)-p_a(n,y)|<\varepsilon\quad\text{and}\quad|C_m(n,y)(x)-(\gamma_a)_1|<\varepsilon,\]
+where $(\gamma_a)_1\in\I$ is the first component of $\gamma_a$.
+\end{enumerate}
+A set $\Lb$ of labels is \emph{good} if the following hold.
+\begin{enumerate}[label=\textup{(G\arabic*)}]
+\item\label{g1} Different labels in $\Lb$ have no common term.
+\item\label{g2} Every request with $F\subset\Lb$ is realized by infinitely many blocks.
+\item\label{g3} For $a\in\Lb$ with $s_a(i)=(n_i,x_i)$ and every $m$, the functions $H_{n_i}(m,\cdot)$ converge to $p_a(m,\cdot)$ uniformly on $K$.
+\item\label{g4} For $a\in\Lb$ with $s_a(i)=(n_i,x_i)$ and every $m$, the functions $y\mapsto C_{n_i}(m,y)(x_i)$ converge uniformly on $K$.
+\item\label{g5} For $a,b\in\Lb$, possibly equal, $M(s_a(i),s_b(j))$ converges as $i,j\to\infty$ independently.
+\end{enumerate}
+\end{definition}
+
+Condition \ref{g2} is what allows the construction to go on: it says that $G$ remains generic relative to any finitely many labels. The other conditions say that $M$ extends continuously to the new points. Each condition involves only finitely many labels at a time, so the union of a nonempty chain of good sets is good.
+
+\begin{lemma}\label{start}
+There is a sequence $G$ for which the empty set of labels is good.
+\end{lemma}
+\begin{proof}
+Only \ref{g2} with $F=\varnothing$ has to be shown. The space $C(K,W)^{\N}$ is separable in the product topology. Let $G$ list a countable dense subset in such a way that every element is repeated infinitely often. The set of sequences that satisfy \ref{r1} for a given request is open and nonempty.
+\end{proof}
+
+We fix such a $G$ from now on. It never changes. Only the set of labels grows.
+
+\section{A locally compact space: adding a label}\label{sec:step}
+
+\begin{proposition}\label{step}
+Let $\Lb$ be a countable good set of labels, and let $p\in C(D,\I)$ be such that $p(s_a(i))$ converges as $i\to\infty$ for each $a\in\Lb$. Then there is a label $*$ with $p_*=p$ such that $\Lb\cup\{*\}$ is good.
+\end{proposition}
+
+Write $p(a)=\lim_i p(s_a(i))$ for $a\in\Lb$. Assign to the labels $a\in\Lb$ distinct indices $\iota(a)\in\N$, and let $E_k=\{a\in\Lb:\iota(a)<k\}$, which is finite. Put $\delta_k=1/(k+1)$.
+
+Consider tuples $((j,N),\eta,\gamma_*,g)$ with $j,N\in\N$, $\eta\in W^{\N}$, $\gamma_*\in W$ and $g\in C(K,W)^{\N}$. Such a tuple stands for a request with labels $E_j\cup\{*\}$, target $\eta_{\iota(a)}$ for $a\in E_j$ and $\gamma_*$ for $*$, sequence $g$ and number $N$. These tuples form a separable metrizable space. Let
+\[
+r_k=((j_k,N_k),\eta^k,\gamma^k_*,g^k),\qquad k\in\N,
+\]
+list a countable dense subset in such a way that every element is repeated infinitely often. Then for every tuple $((j,N),\eta,\gamma_*,g)$ and every $\varepsilon>0$ there are infinitely many $k$ with $j_k=j$, $N_k=N$, $\dist(\eta^k_i,\eta_i)<\varepsilon$ for $i<j$, $\dist(\gamma^k_*,\gamma_*)<\varepsilon$ and $\dist(g^k(m),g(m))<\varepsilon$ for $m<N$.
+
+We also use the following consequence of Tietze's extension theorem: if $S\subset K$ is finite and $w\colon S\to W$ is a function, then there is $g\in C(K,W)$ with $g|_S=w$. For the first component of $w$ this is Tietze's theorem on $K$. For the second one, extend the continuous function $(x,u)\mapsto w(x)_2(u)$ from the closed set $S\times K$ to $K\times K$.
+
+\subsection*{Construction}
+We choose integers $0=L_0<L_1<\cdots$, blocks $b_k<n_k$ and points $x_k\in K$, and put $t_k=(n_k,x_k)$. The points $t_k$ will be the candidates for terms of $*$. The block $b_k$ is reserved for the request $r_k$. We also choose maps $Q_m\in C(K,C(K,\I))$ for all $m$, which prescribe the columns of the points $t_k$ on block $m$. At stage $k$ the points $t_l$ for $l<k$ are known and lie in blocks before $L_k$, and $Q_m$ is known for $m<L_k$.
+
+\emph{The reserved block.} Let $R=\max(N_k,L_k,k)$ and $J=\max(k,j_k)$, so that $E_J=E_k\cup E_{j_k}$. Choose $g'\colon\N\to C(K,W)$ with $g'(m)=g^k(m)$ for $m<N_k$, and such that for $N_k\le m<R$
+\[
+g'(m)(x)=\eta^k_{\iota(a)}\ \text{ if $(m,x)$ is a term of }a\in E_J,\qquad g'(m)(x)=\gamma^k_*\ \text{ if }(m,x)=t_l,\ l<k.
+\]
+For each $m$ this prescribes the values of $g'(m)$ at finitely many different points of $K$, because of \ref{g1} and because no $t_l$ is a term of a label in $\Lb$. By \ref{g2} there is a block $b_k\ge R$ that realizes the request with labels $E_J$, targets $\eta^k_{\iota(a)}$, the sequence $g'$, the number $R$ and tolerance $\delta_k$. Let $Q_{b_k}$ be constant, with value the constant function $(\gamma^k_*)_1$.
+
+\emph{Prescribed columns.} For $L_k\le m<b_k$ choose $Q_m$ such that $Q_m(x)=\kappa_{\iota(a)+1}$ whenever $(m,x)$ is a term of a label $a\in E_k$. Again this prescribes finitely many values.
+
+\emph{The point $t_k$.} By \ref{g2} there is a block $n_k>b_k$ that realizes the request with labels $E_k$, targets $\gamma_a=(p(a),\kappa_{\iota(a)+1})$, sequence $m\mapsto(p(m,\cdot),Q_m)$ for $m\le b_k$, number $b_k+1$ and tolerance $\delta_k$. Choose $c\in\I$ different from the coordinate $x_{k+1}$ of every term $(m,x)$ of a label in $\Lb$. This is possible because these terms are countable in number. We claim that there is a point $x_k\in K$ with
+\begin{equation}\label{fix}
+(x_k)_0=p(n_k,x_k),\qquad (x_k)_{\iota(a)+1}=p_a(n_k,x_k)\ \ (a\in E_k),\qquad (x_k)_{k+1}=c,
+\end{equation}
+and with every remaining coordinate among $0,\dots,k+1$ equal to $0$. The indices $0$, $\iota(a)+1\le k$ for $a\in E_k$, and $k+1$ are distinct. Embed $\I^{k+2}$ in $K$ by setting all later coordinates equal to $0$. The right-hand sides of \eqref{fix}, together with $0$ at the unused indices below $k+2$, define a continuous map from $\I^{k+2}$ to itself. By Brouwer's theorem it has a fixed point, and the image of this point in $K$ satisfies \eqref{fix}. By the choice of $c$, $t_k=(n_k,x_k)$ is not a term of a label in $\Lb$.
+
+\emph{End of the stage.} Let $Q_{n_k}$ be constant, with value the constant function $p(t_k)$. Choose $Q_m$ for $b_k<m<n_k$ by the rule used for $L_k\le m<b_k$, and let $L_{k+1}=n_k+1$.
+
+\medskip
+This completes the construction. We record what the choice of $n_k$ gives. For all $m\le b_k$ and $y\in K$,
+\begin{equation}\label{near}
+|H_{n_k}(m,y)-p(m,y)|<\delta_k,\qquad \dist(C_{n_k}(m,y),Q_m(y))<\delta_k.
+\end{equation}
+Moreover $n_l<L_k\le b_k$ for $l<k$, and $b_k\ge k$. Since $K$ is compact and metrizable, there is an infinite set $S\subset\N$ such that $x_k$ converges to a point $x_\infty$ as $k\to\infty$ in $S$. Let $*$ be the label with $p_*=p$ whose terms are the $t_k$, $k\in S$, in increasing order. In statements about convergence along the terms of $*$, the index $k$ ranges over $S$. The blocks $b_k$ and the maps $Q_m$ are kept for all $k,m\in\N$, and the indices used to approximate requests in the proof of \ref{g2} range over all of $\N$.
+
+\begin{proof}[Proof of Proposition~\ref{step}]
+No $t_k$ is a term of a label in $\Lb$, so \ref{g1} holds. Condition \ref{g3} for $*$ follows from \eqref{near}, as $b_k\ge k$. For \ref{g4}, fix $m$. When $b_k\ge m$, $C_{n_k}(m,y)(x_k)$ is within $\delta_k$ of $Q_m(y)(x_k)$, and this converges to $Q_m(y)(x_\infty)$ uniformly in $y$, because $(y,u)\mapsto Q_m(y)(u)$ is uniformly continuous on $K\times K$.
+
+\emph{Condition \ref{g5} for the pair $(*,*)$.} By \eqref{fix}, $M(t_k,t_k)=(x_k)_0=p(t_k)$. For $l<k$, \eqref{near} shows that $M(t_k,t_l)=H_{n_k}(n_l,x_l)$ is within $\delta_k$ of $p(t_l)$. It also shows that $M(t_l,t_k)=C_{n_k}(n_l,x_l)(x_k)$ is within $\delta_k$ of $Q_{n_l}(x_l)(x_k)$, which equals $p(t_l)$ by the choice of $Q_{n_l}$. Since $p(t_k)=(x_k)_0\to(x_\infty)_0$, all these values converge to $(x_\infty)_0$.
+
+\emph{Condition \ref{g5} for the pair $(a,*)$, $a\in\Lb$.} Let $k>\iota(a)$, so that $a\in E_k$, and let $(m,x)$ be a term of $a$ with $m\ge L_{\iota(a)+1}$. We show that $M((m,x),t_k)$ is within $\delta_k$ of $(x_k)_{\iota(a)+1}$. Since these numbers converge to $(x_\infty)_{\iota(a)+1}$, this proves the claim. By \ref{r2}, $m\ne n_k$.
+\begin{itemize}
+\item If $m\le b_k$, then $M((m,x),t_k)=C_{n_k}(m,x)(x_k)$ is within $\delta_k$ of $Q_m(x)(x_k)$. The map $Q_m$ was chosen at a stage $k'>\iota(a)$, so $a\in E_{k'}$. As $b_{k'}$ and $n_{k'}$ contain no terms of $a$, $m$ is neither of them. Hence $Q_m(x)=\kappa_{\iota(a)+1}$.
+\item If $b_k<m<n_k$, then $C_{n_k}(m,x)$ is within $\delta_k$ of $\kappa_{\iota(a)+1}$ by \ref{r3}.
+\item If $m>n_k$, then $M((m,x),t_k)=H_m(n_k,x_k)$ is within $\delta_k$ of $p_a(n_k,x_k)$ by \ref{r4}, and this equals $(x_k)_{\iota(a)+1}$ by \eqref{fix}.
+\end{itemize}
+
+\emph{Condition \ref{g5} for the pair $(*,a)$.} Let $k>\iota(a)$ and let $(m,x)$ be a term of $a$. If $m\le b_k$, then $M(t_k,(m,x))=H_{n_k}(m,x)$ is within $\delta_k$ of $p(m,x)$ by \eqref{near}. If $b_k<m<n_k$, it is within $\delta_k$ of $p(a)$ by \ref{r3}. If $m>n_k$, then $M(t_k,(m,x))=C_m(n_k,x_k)(x)$ is within $\delta_k$ of $p(a)$ by \ref{r4}. Since $p(m,x)\to p(a)$ along the terms of $a$, all these values converge to $p(a)$.
+
+\emph{Condition \ref{g2}.} Consider a request with labels $F\cup\{*\}$, where $F\subset\Lb$ is finite, with targets $\gamma_a$ and $\gamma_*$, sequence $g$, number $N$ and tolerance $\varepsilon$. Choose $j$ with $F\subset E_j$ and $\eta\in W^{\N}$ with $\eta_{\iota(a)}=\gamma_a$ for $a\in F$. There are infinitely many $k$ with $\delta_k<\varepsilon/2$ for which $r_k$ agrees with $((j,N),\eta,\gamma_*,g)$ up to $\varepsilon/2$ in the sense described above. We claim that for every $k$ the block $b_k$ realizes the request with labels $E_{j_k}\cup\{*\}$, targets $\eta^k_{\iota(a)}$ and $\gamma^k_*$, sequence $g^k$, number $N_k$ and tolerance $\delta_k$. This suffices. Indeed, $j_k=j$ and $N_k=N$ for the infinitely many $k$ chosen above. For the labels in $F\cup\{*\}$, the errors in \ref{r1} and \ref{r3} are less than $\delta_k+\varepsilon/2<\varepsilon$ by the triangle inequality. The same holds for the second inequality in \ref{r4}, since the projection $W\to\I$ is $1$-Lipschitz. The error in the first inequality in \ref{r4} is less than $\delta_k<\varepsilon$, and \ref{r2} is unchanged. Since $b_k\ge k$, infinitely many blocks arise in this way. Requests without the label $*$ are covered because $\Lb$ is good.
+
+We prove the claim. For \ref{r1} and for the labels in $E_{j_k}$ it follows from the choice of $b_k$. In \ref{r3}, the terms in blocks $m$ with $N_k\le m<R$ are covered by the values of $g'$, together with \ref{r1} for the request that defined $b_k$. It remains to consider the label $*$. Condition \ref{r2} holds because $n_l<b_k$ for $l<k$ and $n_l>b_k$ for $l\ge k$. If $t_l$ is a term with $N_k\le n_l<b_k$, then $l<k$ and $n_l<L_k\le R$, so $G_{b_k}(n_l)(x_l)$ is within $\delta_k$ of $g'(n_l)(x_l)=\gamma^k_*$, which is \ref{r3}. If $t_l$ is a term with $n_l>b_k$, then $l\ge k$ and $b_k\le b_l$. By \eqref{near}, for all $y\in K$, $H_{n_l}(b_k,y)$ is within $\delta_l$ of $p(b_k,y)$ and $C_{n_l}(b_k,y)(x_l)$ is within $\delta_l$ of $Q_{b_k}(y)(x_l)=(\gamma^k_*)_1$. Since $\delta_l\le\delta_k$, this is \ref{r4}.
+\end{proof}
+
+\begin{proposition}\label{complete}
+Assume the continuum hypothesis. There is a good set $\Lb$ of labels such that every $p\in C(D,\I)$ for which $p(s_a(i))$ converges for all $a\in\Lb$ is equal to $p_a$ for some $a\in\Lb$.
+\end{proposition}
+\begin{proof}
+The space $D$ is separable, so $C(D,\I)$ has at most the cardinality $\cc$ of the continuum. Let $\theta$ be the smallest ordinal of cardinality $\cc$ and list $C(D,\I)=\{p_\alpha:\alpha<\theta\}$, possibly with repetitions. By the continuum hypothesis every $\alpha<\theta$ has only countably many predecessors. We choose labels by recursion on $\alpha$. If there is a label $a$ with $p_a=p_\alpha$ such that the set of labels chosen before, together with $a$, is good, we add one such label. Otherwise we add nothing. The set chosen before stage $\alpha$ is countable. By induction it is good, because the empty set is good by Lemma~\ref{start} and unions of nonempty chains of good sets are good. For the same reason the set $\Lb$ of all chosen labels is good.
+
+Suppose that $p=p_\alpha$ converges along all labels in $\Lb$. Then it converges along the labels chosen before stage $\alpha$, and by Proposition~\ref{step} there was a label to add at that stage. So $p=p_a$ for some $a\in\Lb$.
+\end{proof}
+
+\section{A locally compact space: the topology}\label{sec:space}
+
+Let $\Lb$ be as in Proposition~\ref{complete}, and let $\Cinf=\N\cup\{\infty\}$ be the one-point compactification of $\N$. Let
+\[
+X=D\sqcup(\Lb\times\Cinf),
+\]
+where a set $U\subset X$ is open if $U\cap D$ is open in $D$, $U\cap(\Lb\times\Cinf)$ is open in the product of the discrete topology on $\Lb$ and the topology of $\Cinf$, and $(a,i)\in U$ whenever $i\in\N$ and $s_a(i)\in U$. For $V\subset D$ let $\widehat V=V\cup\{(a,i):i\in\N,\ s_a(i)\in V\}$.
+
+Each point $(a,i)$ with $i\in\N$ is open. The sets $\{(a,i):j\le i\le\infty\}$ with $j\in\N$ form a neighbourhood base at $(a,\infty)$, and the sets $\widehat V$, with $V$ an open neighbourhood of $d$ in $D$, form one at $d\in D$. The point $(a,i)$ lies in every neighbourhood of $s_a(i)$, so $X$ is not Hausdorff, nor even $T_1$. (Labels exist, because constant functions converge along every label.) The points $(a,i)$ are isolated copies of the terms. They converge to $(a,\infty)$, and every continuous function $X\to\I$ takes the same value at $(a,i)$ and at $s_a(i)$. The topology of $D$ as a subspace is unchanged.
+
+\begin{lemma}\label{lc}
+The space $X$ is locally compact.
+\end{lemma}
+\begin{proof}
+The basic neighbourhoods of the points $(a,i)$ and $(a,\infty)$ given above are compact. If $V$ is a compact neighbourhood of $d$ in $D$, then $\widehat V$ is a neighbourhood of $d$ in $X$. It is compact, because an open set of $X$ that contains $V$ contains $\widehat V$. These sets form a neighbourhood base at $d$.
+\end{proof}
+
+\begin{lemma}\label{restrict}
+Let $f\colon X\to\I$ be continuous. Then $f(a,i)=f(s_a(i))$ for $a\in\Lb$ and $i\in\N$, and $f(a,\infty)=\lim_i f(s_a(i))$. In particular, $f$ is determined by $f|_D$.
+\end{lemma}
+\begin{proof}
+Every neighbourhood of $s_a(i)$ contains $(a,i)$ and $\I$ is Hausdorff, which gives the first equation. The second follows, as $(a,i)\to(a,\infty)$.
+\end{proof}
+
+\begin{lemma}\label{extend}
+The map $M$ extends to a continuous map $h\colon X\times X\to\I$ with $h((a,\infty),y)=p_a(y)$ for $a\in\Lb$ and $y\in D$.
+\end{lemma}
+\begin{proof}
+For $\xi\in X$ let $\tau(\xi)$ be the following filter on $D$. For $\xi\in D$ it is the neighbourhood filter of $\xi$, for $\xi=(a,i)$ with $i\in\N$ it consists of all sets that contain $s_a(i)$, and for $\xi=(a,\infty)$ it is generated by the sets $\{s_a(i):i\ge j\}$. We claim that for all $\xi,\eta\in X$ the values of $M$ converge along $\tau(\xi)\times\tau(\eta)$. If neither point is of the form $(a,\infty)$, this is the continuity of $M$. If both are, it is \ref{g5}. Let $\xi=(a,\infty)$, with $s_a(i)=(n_i,x_i)$, and let $\eta$ be the point $(m,y)\in D$, or a point $(b,j)$ with $s_b(j)=(m,y)$. In both cases $\tau(\eta)$ contains the neighbourhood filter of $(m,y)$. For $n_i>m$ and $y'\in K$ we have $M(s_a(i),(m,y'))=H_{n_i}(m,y')$, and by \ref{g3} this converges to $p_a(m,y)$ as $i\to\infty$ and $y'\to y$. With the roles of $\xi$ and $\eta$ exchanged, $M((m,y'),s_a(i))=C_{n_i}(m,y')(x_i)$, which converges as $i\to\infty$ and $y'\to y$ by \ref{g4}, because a uniform limit of continuous functions is continuous.
+
+Let $h(\xi,\eta)$ be the limit. Then $h$ extends $M$ and has the stated values. To see that $h$ is continuous, let $J$ be a closed neighbourhood of $h(\xi,\eta)$ in $\I$. There are $A\in\tau(\xi)$ and $B\in\tau(\eta)$ with $M(A\times B)\subset J$. By the description of the neighbourhoods in $X$, there is a neighbourhood of $\xi$ in $X$ such that $A\in\tau(\xi')$ for all $\xi'$ in it. There is one of $\eta$ with the same property for $B$. For $\xi'$ and $\eta'$ in these neighbourhoods $h(\xi',\eta')$ is a limit of values of $M$ on $A\times B$, so it lies in $J$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ch}]
+The space $X$ is locally compact by Lemma~\ref{lc}. Let $h$ be the map of Lemma~\ref{extend} and let $f\in C(X,\I)$. By Lemma~\ref{restrict}, $p=f|_D$ converges along $s_a$ for every $a\in\Lb$. By Proposition~\ref{complete} there is $a\in\Lb$ with $p=p_a$. Then $h((a,\infty),\cdot)$ and $f$ are continuous functions on $X$ that agree on $D$, so they are equal by Lemma~\ref{restrict}. Hence $h$ is universal.
+\end{proof}
+
+\begin{remark}
+The continuum hypothesis is used only in Proposition~\ref{complete}, to ensure that a new label has to be compatible with countably many earlier ones. The proof of Proposition~\ref{step} exhausts the earlier labels by an increasing sequence of finite sets, and we do not know how to carry it out for uncountable $\Lb$. In Section~\ref{sec:zfc} this difficulty is avoided by using filters in place of sequences and larger cubes, and local compactness is no longer obtained.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{Eis} S. Eisenstat, \emph{Reflective oracles as a solution to the converse Lawvere problem}, Intelligent Agent Foundations Forum, 2017; AI Alignment Forum, 2018, \url{https://www.alignmentforum.org/posts/5bd75cc58225bf067037550d/}.
+\bibitem{Gar} S. Garrabrant, \emph{Formal open problem in decision theory}, Intelligent Agent Foundations Forum, 2017; AI Alignment Forum, 2018, \url{https://www.alignmentforum.org/posts/5bd75cc58225bf06703753a9/}.
+\bibitem{Gar2} S. Garrabrant, \emph{The ubiquitous converse Lawvere problem}, AI Alignment Forum, 2018, \url{https://www.alignmentforum.org/posts/5bd75cc58225bf06703753b9/}.
+\bibitem{Law} F. W. Lawvere, \emph{Diagonal arguments and cartesian closed categories}, in: Category Theory, Homology Theory and their Applications~II, Lecture Notes in Mathematics~92, Springer, Berlin, 1969, pp.~134--145.
+\bibitem{McC} R. McCallum, \emph{Brouwer fixed point theorem as a corollary of Lawvere}, preprint, arXiv:2005.01563v2, 2020.
+\bibitem{Sim} S. G. Simpson, \emph{Subsystems of Second Order Arithmetic}, 2nd ed., Perspectives in Logic, Cambridge University Press, Cambridge, 2009.
+\end{thebibliography}
+\end{document}

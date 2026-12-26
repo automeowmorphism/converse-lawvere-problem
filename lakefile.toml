@@ -1,0 +1,14 @@
+name = "converse_lawvere"
+defaultTargets = ["ConverseLawvere"]
+enableArtifactCache = true
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "v4.37.0"
+
+[[lean_lib]]
+name = "ConverseLawvere"
+
+[[lean_lib]]
+name = "ConverseLawvereChallenge"
