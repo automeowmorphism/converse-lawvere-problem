@@ -4,7 +4,7 @@
 
 **Problem** ([Scott Garrabrant, 2017](https://www.alignmentforum.org/posts/5bd75cc58225bf06703753a9/formal-open-problem-in-decision-theory)): Is there a topological space X, in some convenient category, with a continuous surjection from X onto the space of continuous functions X → [0,1]?
 
-**Answer:** Yes, for topological spaces with the compact-open topology on the functions. If the function space must also be an exponential object in the category of all topological spaces, we have an example only under the continuum hypothesis. We don't claim an example in a particular convenient category.
+**Answer:** Partly. There is such a space X if the space of functions has its usual topology, the compact-open topology. A "convenient category" asks more of the function space. We have an example whose function space behaves well in that sense only if we assume the continuum hypothesis. Without that assumption, the question for convenient categories is still open, as far as we know.
 
 ## Details
 
