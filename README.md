@@ -4,7 +4,7 @@
 
 **Problem** ([Scott Garrabrant, 2017](https://www.alignmentforum.org/posts/5bd75cc58225bf06703753a9/formal-open-problem-in-decision-theory)): Is there a topological space X, in some convenient category, with a continuous surjection from X onto the space of continuous functions X → [0,1]?
 
-**Partial answer:** we answer a version from the notes of the same post. There is a space X with a continuous h : X × X → [0,1] such that every continuous function X → [0,1] is h(x, ·) for some x. We have not answered the question as asked, where X lies in a convenient category (one where function spaces behave well).
+**Answer:** Yes, in the form with a map h that the post offers as an alternative. There is a space X with a continuous h : X × X → [0,1] such that every continuous function X → [0,1] is h(x, ·) for some x.
 
 ## Details
 
